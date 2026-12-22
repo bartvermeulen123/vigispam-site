@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigispam — J'ai un doute ? Je vérifie.</title>
+<meta name="description" content="Un SMS, un email ou un appel douteux ? Vigispam vous dit en quelques secondes si c'est une arnaque, et quoi faire. Gratuit, sur iPhone et Android.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --night: #0E1B3D; --yellow: #FFD449; --yellow-deep: #E0B21F; --bg: #F2F4F9; --ink: #0E1B3D; --muted: #3E4865; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 20px; line-height: 1.5; color: var(--ink); background: var(--bg); }
+  header { background: var(--night); color: #fff; padding: 28px 20px 48px; border-radius: 0 0 36px 36px; }
+  .inner { max-width: 720px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 26px; }
+  .brand img { width: 48px; height: 48px; border-radius: 12px; }
+  h1 { font-size: clamp(36px, 8vw, 56px); line-height: 1.08; margin: 28px 0 16px; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  header p { font-size: 22px; color: #C5CDE6; }
+  .stores { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 22px; padding: 18px 24px; border-radius: 999px; min-height: 60px; background: var(--yellow); color: var(--ink); box-shadow: 0 6px 0 var(--yellow-deep); }
+  .btn.second { background: #fff; box-shadow: none; }
+  .btn:focus-visible { outline: 4px solid #1F6FB2; outline-offset: 3px; }
+  main { padding: 32px 20px 48px; }
+  h2 { font-size: 28px; line-height: 1.2; margin: 36px 0 12px; }
+  .card { background: #fff; border-radius: 24px; padding: 22px; margin-top: 16px; box-shadow: 0 6px 20px rgba(14, 27, 61, .08); }
+  .card strong { display: block; font-size: 22px; margin-bottom: 4px; }
+  .shot { display: block; width: min(320px, 80%); margin: 28px auto 0; border-radius: 32px; border: 8px solid #060C1F; }
+  ul { padding-left: 24px; margin-top: 8px; }
+  li { margin-top: 8px; }
+  footer { padding: 24px 20px 48px; color: var(--muted); font-size: 18px; }
+  footer a { color: var(--ink); }
+  @media (min-width: 640px) { .stores { flex-direction: row; } .btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div class="brand"><img src="icon.png" alt=""><span>Vigispam</span></div>
+    <h1>Un doute ? <em>Je vérifie.</em></h1>
+    <p>Un SMS, un email ou un appel vous semble bizarre ? Vigispam vous dit en quelques secondes si c'est une arnaque, et quoi faire.</p>
+    <!-- Store links: replace both href values once the app is published. -->
+    <div class="stores">
+      <a class="btn" id="ios" href="#bientot">Installer sur iPhone</a>
+      <a class="btn second" id="android" href="#bientot">Installer sur Android</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="inner">
+    <img class="shot" src="verdict.png" alt="Écran de Vigispam : verdict « Arnaque », avec le conseil « Ne répondez pas, ne cliquez pas. »">
+
+    <h2>Comment ça marche</h2>
+    <div class="card"><strong>1. Vous copiez le message</strong>Ou vous le prenez en photo.</div>
+    <div class="card"><strong>2. Vous le collez dans Vigispam</strong>Un seul gros bouton : « J'ai un doute ».</div>
+    <div class="card"><strong>3. Vigispam répond</strong>« Sans danger », « Prudence » ou « Arnaque », avec une explication simple et ce qu'il faut faire.</div>
+
+    <h2>Vigispam fait aussi</h2>
+    <div class="card"><strong>Ce qu'Internet sait de vous</strong>Vigispam cherche vos informations dans les fuites de données et vous dit quoi corriger. Le premier bilan est offert.</div>
+    <div class="card"><strong>Le mot de famille</strong>Un mot secret partagé avec vos proches, pour démasquer les faux appels « Maman, j'ai changé de numéro ».</div>
+
+    <h2>Pensé pour être simple</h2>
+    <ul>
+      <li>Gros texte, gros boutons, pas de jargon.</li>
+      <li>Gratuit : 3 messages vérifiés par mois, numéros et liens sans limite.</li>
+      <li>Sans publicité. Vos messages ne sont pas conservés.</li>
+      <li>Conçu en France.</li>
+    </ul>
+
+    <h2 id="bientot">Bientôt disponible</h2>
+    <p>Vigispam arrive sur l'App Store et sur Google Play.</p>
+  </div>
+</main>
+<footer>
+  <div class="inner">
+    <p>Vigispam vous aide à décider. En cas de doute, ne cliquez pas et appelez vous-même l'organisme au numéro que vous connaissez.</p>
+    <p>Une question ? Écrivez-nous : <a href="mailto:contact@vigispam.fr">contact@vigispam.fr</a></p>
+    <p>Éditeur : Barthelemy Vermeulen, entrepreneur individuel. SIRET 883 302 481 00022. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  </div>
+</footer>
+<script>
+  // From an ad: send the visitor straight to the right store (once the links exist).
+  const ios = document.getElementById('ios').getAttribute('href');
+  const android = document.getElementById('android').getAttribute('href');
+  if (new URLSearchParams(location.search).has('go')) {
+    const ua = navigator.userAgent;
+    const target = /iPhone|iPad|iPod/.test(ua) ? ios : /Android/.test(ua) ? android : null;
+    if (target && target.startsWith('https://')) location.replace(target);
+  }
+</script>
+</body>
+</html>
