@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation — Vigispam</title>
+<meta name="description" content="Un proche vous invite à rejoindre sa famille sur Vigispam, l'application qui aide à repérer les arnaques.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Invitation à rejoindre une famille sur Vigispam">
+<meta property="og:description" content="Vigispam aide à repérer les arnaques. Ouvrez cette page pour voir comment rejoindre la famille de votre proche.">
+<meta property="og:image" content="https://vigispam.fr/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --night: #0E1B3D; --blue: #13235A; --bg: #F2F4F9; --ink: #0E1B3D; --muted: #3E4865; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 20px; line-height: 1.5; color: var(--ink); background: var(--bg); }
+  header { background: var(--night); color: #fff; padding: 28px 20px 40px; }
+  .inner { max-width: 720px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 26px; color: #fff; text-decoration: none; }
+  .brand img { width: 48px; height: 48px; border-radius: 12px; }
+  h1 { font-size: clamp(32px, 7vw, 48px); line-height: 1.12; margin: 28px 0 14px; }
+  header p { font-size: 22px; color: #C5CDE6; }
+  main { padding: 8px 20px 48px; }
+  h2 { font-size: 28px; line-height: 1.2; margin: 32px 0 12px; }
+  .card { background: #fff; border-radius: 16px; padding: 22px; margin-top: 16px; box-shadow: 0 2px 10px rgba(14, 27, 61, .06); }
+  .code { display: block; font-size: clamp(34px, 10vw, 52px); font-weight: 800; letter-spacing: .08em; line-height: 1.2; margin: 6px 0 16px; overflow-wrap: anywhere; }
+  button { display: block; width: 100%; min-height: 60px; padding: 16px 24px; border: 0; border-radius: 14px; background: var(--blue); color: #fff; font: inherit; font-weight: 800; font-size: 22px; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 4px solid #1F6FB2; outline-offset: 3px; }
+  ol { padding-left: 28px; }
+  li { margin-top: 12px; }
+  .note { color: var(--muted); margin-top: 16px; }
+  footer { padding: 24px 20px 48px; color: var(--muted); font-size: 18px; }
+  footer p { margin-top: 10px; }
+  a { color: var(--blue); }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <a class="brand" href="/"><img src="/icon.png" alt=""><span>Vigispam</span></a>
+    <h1>Un proche vous invite dans sa famille</h1>
+    <p>Vigispam est l'application qui aide à repérer les arnaques. En rejoignant sa famille, vous partagez un mot de famille secret avec vos proches, pour démasquer les faux appels.</p>
+  </div>
+</header>
+<main>
+  <div class="inner">
+    <!-- The code is the last part of the link (…/invite/#/ABCD2345). It stays in the browser:
+         what follows « # » is never sent to the website. -->
+    <div class="card" id="with-code" hidden>
+      <strong>Votre code d'invitation</strong>
+      <span class="code" id="code"></span>
+      <button type="button" id="copy">Copier le code</button>
+    </div>
+    <div class="card" id="without-code">
+      <strong>Votre code d'invitation</strong>
+      <p>Il se trouve dans le message que votre proche vous a envoyé : 8 lettres et chiffres, par exemple ABCD2345.</p>
+    </div>
+
+    <h2>Comment rejoindre la famille</h2>
+    <div class="card">
+      <ol>
+        <li>Ouvrez Vigispam sur votre téléphone.</li>
+        <li>Touchez <strong>Ma famille</strong>, en bas de l'écran.</li>
+        <li>Touchez <strong>J'ai reçu un code d'invitation</strong>.</li>
+        <li>Entrez le code, puis touchez <strong>Rejoindre la famille</strong>.</li>
+      </ol>
+    </div>
+    <!-- Store links: say where to install once the app is published (same as the home page). -->
+    <p class="note">Vous n'avez pas encore l'application ? Vigispam arrive bientôt sur l'App Store et sur Google Play.</p>
+
+    <h2>Bon à savoir</h2>
+    <div class="card">
+      <p>Le code est valable 7 jours et ne sert qu'une seule fois.</p>
+      <p class="note">Vous ne connaissez pas la personne qui vous a envoyé ce message ? N'utilisez pas le code : il ne se passera rien.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="inner">
+    <p>Une question ? Écrivez-nous : <a href="mailto:contact@vigispam.fr">contact@vigispam.fr</a></p>
+    <p><a href="/">Découvrir Vigispam</a> · <a href="/confidentialite.html">Politique de confidentialité</a></p>
+    <p>Éditeur : Barthelemy Vermeulen, entrepreneur individuel, 47 avenue David Dellepiane, 13007 Marseille. SIRET 883 302 481 00022. Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  </div>
+</footer>
+<script>
+  // Only a well-formed code is ever shown: 8 characters of the server's alphabet (no 0, O, 1, I).
+  const match = /^#\/?([A-HJ-NP-Z2-9]{8})$/i.exec(location.hash);
+  if (match) {
+    const code = match[1].toUpperCase();
+    document.getElementById('code').textContent = code;
+    document.getElementById('with-code').hidden = false;
+    document.getElementById('without-code').hidden = true;
+    const button = document.getElementById('copy');
+    if (navigator.clipboard) {
+      button.addEventListener('click', () => {
+        navigator.clipboard.writeText(code).then(() => {
+          button.textContent = 'Code copié';
+        });
+      });
+    } else {
+      button.hidden = true;
+    }
+  }
+</script>
+</body>
+</html>
